@@ -2,70 +2,137 @@
 
 <img src="samsara.svg" width="200" height="200" alt="Samsara logo">
 
-(This is the NBD userspace version of Samsara. a minimal stripped userspace based off the nutcracker userspace. its made to come out the box with minimal resources. it focuses mainly on peformance.)
+# Samsara
 
-> **NOTE:** NBD is currently the consumer facing official distro/version of Samsara. Nutcracker itself is more of a dev release where ports and futures are experminted. We strongly suggest you clone and build off this branch. as its the most stable version of the nutcracker userspace.
+**A small, fast, POSIX-compliant kernel with a userspace to match.**
 
-Nutcracker(NBD)/Samsara is a 64-bit, POSIX-compliant microkernel-inspired monolithic kernel. It's a kernel and an official, author-written reference distro and operating system. Samsara is the kernel. Nutcracker (NBD) is the userspace, which lives in the tree at `NBD/` alongside the core software it's built from.
-It does implement some extensions from Linux and BSD. It can run a decent amount of software. it also ships its own TUI installer built on that stack (netbsd ncurses and bsddialog)
+</div>
 
-![Screenie](screenshots/screenshot2.jpg)<br>
-*Running fastfetch on a TTY terminal (FbTerm). 2026/6/24*<br>
-![Screenie](screenshots/screenshot1.jpg)<br>
-*an X11 session runnning with TWM. alongside xeyes. and xclock. and ST (Suckless Terminal). 2026/8/20*<br>
-![Screenie](screenshots/screenshot3.jpg)<br>
-*A basic "about" application running with GTK3. 2026/10/27*<br>
-## Roadmap (NBD)<br>
-~~Implement USB drivers~~<br>
-~~Implement NVMe and Ext2 drivers~~<br>
-~~Implement a proper DRM driver~~<br>
-Implement audio drivers<br>
-Port AMDGPU<br>
-Port I915<br>
-Port iwlwifi<br>
-Port Xe<br>
+Samsara is a 64-bit, POSIX-compliant, microkernel-inspired monolithic kernel. It is also an author-written reference distro and operating system built around that kernel.
 
+- **Samsara** is the kernel.
+- **Nutcracker (NBD)** is the userspace. It lives in this tree under `NBD/`, next to the core software it is built from.
 
-And much more as it goes. This is worked on whenever I (Harsh) have time for it (Which most of the time i dont.)<br>
+NBD is the stripped-down, consumer-facing release of Samsara. It is based on the Nutcracker userspace and is made to run out of the box on minimal resources, with performance as its main goal. Nutcracker itself is the dev release, where ports and new features get tried out first. If you want to clone and build on something, build on this branch. It is the most stable version of the Nutcracker userspace.
 
-The core software (mlibc, busybox, bash, fbterm, netbsd-curses, bsddialog, fastfetch, lwip) lives in-tree at `NBD/coresoftware/`. Each port pins one upstream commit, applies its build-time patches and builds against the Samsara ABI. Feel free to step up to maintain ports. Or contribute.
+Samsara borrows some extensions from Linux and BSD, runs a decent amount of real software, and ships its own TUI installer built on netbsd-curses and bsddialog.
+
+![Fastfetch running on a TTY terminal (FbTerm)](screenshots/screenshot2.jpg)
+*Fastfetch on a TTY terminal (FbTerm), 2026/6/24*
+
+![X11 session running TWM with xeyes, xclock and ST](screenshots/screenshot1.jpg)
+*An X11 session running TWM, alongside xeyes, xclock and ST (Suckless Terminal), 2026/8/20*
+
+![A basic "about" application running on GTK3](screenshots/screenshot3.jpg)
+*A basic "about" application running on GTK3, 2026/10/27*
 
 ---
-## FAQ (Frequently Asked Questions)
 
-**Is Samsara a Linux based operating system ?** Samsara is a fully independant kernel. It does implement (ocasionally) some linux extensions. Thats so it can be able to run software that expect a linux-ish layer. But its not linux.
+## Tested on real hardware
 
-**What does micro kernel inspired monolithic mean ?** In current context. Micro-Kernel inspired monolithic kernel/operating system means that Samsara has isolation and IPC boundaries of a micro kernel. except that critical drivers still runs on ring 0. Which technically speaking still makes it monolithic.
+Samsara is not only a virtual machine project. NBD is regularly tested on multiple physical machines, not just emulators. That testing is what shakes out the bugs emulators tend to hide, such as odd firmware behavior, timing differences and driver quirks.
 
-**What make's this project special ?** A lot of other operating systems and kernels implement posix compliance. Samsara is one of those. BUT it also targets speed. reliability. and working with minmal resources at maximum peformance. Samsara focuses on serving the software. More then the hardware. Samsara is mainly a learning and research project that focuses on giving a modern OS experience.
-
-**Why does NBD nutcracker release have so much minimal ports, And why is it better to be more used if it comes with less software ?** Samsara was mainly developed to be peformance focused. To run on servers and make full usage of its resources. You can say that Samsara serves somewhat same purposes as FreeBSD and BSD systems in general.
-
-**When was Samsara's development has first begun ?** The first closed source version of Samsara started as a collage project in 2023. and opensource development started in 2025/4/12
- 
----
-
-## Contributing<br>
-
-First of all. Thanks for considering contributing to Samsara ! Secondly. When contributing. You are asked to follow the [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) in behavior. If you dont read it you might violate the code of conduct unintentionally. The code of conduct applies to ALL spaces related to Samsara and it's authors.<br>
-
-Samsara prioritizes good commenting and documentation over anything. This started as a learning project. Its here mainly to teach us and other people new stuff. This means that its expected to see thick commenting everywhere. And this also means that your code and patches must follow the same commenting style and tone when contributing.
-
-Full contribution policy at: [CONTRIBUTING](CONTRIBUTING.md)
+That said, hardware is a wide field. If you try Samsara on your own machine and something misbehaves, an issue report with your hardware details is a real contribution.
 
 ---
-## Maintainers<br>
 
-Samsara is founded by 3 passionate people who had put in effort into making it in the best shape. Each name earned to be here:
+## Roadmap
 
-Harsh Nikarsa (Author & Founder. The current copyright holder)<br>
-Michael flick (Co Maintainer & Co Founder. One of the deciding factor's behind each future. port. and update Samsara gets)<br>
-David Dull (Core Contributor. Helped alot in early versions of Samsara)<br>
+- [x] USB drivers
+- [x] NVMe and Ext2 drivers
+- [x] A proper DRM driver
+- [ ] Audio drivers
+- [ ] AMDGPU port
+- [ ] I915 port
+- [ ] iwlwifi port
+- [ ] Xe port
 
+More will follow as time allows. Samsara is worked on whenever Harsh has time for it, which is not often.
+
+---
+
+## Core software and the porting process
+
+The core software lives in-tree at `NBD/coresoftware/`:
+
+| Component | Role |
+| --- | --- |
+| mlibc | C library |
+| busybox | Core utilities |
+| bash | Shell |
+| fbterm | Framebuffer terminal |
+| netbsd-curses | Terminal UI library |
+| bsddialog | Dialog library for the installer |
+| fastfetch | System information |
+| lwip | Networking stack |
+
+Each port pins one upstream commit, applies its build-time patches, and builds against the Samsara ABI. Pinning keeps builds reproducible and makes it clear exactly what we are shipping.
+
+A note on timelines: porting software to a new kernel is slow, careful work, and large ports are the slowest. A big project can pull in hundreds of assumptions about the host system, from syscalls and threading to filesystem behavior and graphics stacks. Every gap has to be filled in the kernel, in mlibc, or in a patch. For complex ports (GTK3 and the X11 stack are good examples), expect the effort to take **several months**, not days or weeks. When a port you want is missing, that is usually the reason, not neglect.
+
+Beyond the core software, Samsara currently has around **100 ports** in its ports tree, and that number keeps growing.
+
+If you would like to maintain a port or help with one, you are very welcome to step up.
+
+---
+
+## Current work
+
+Right now we are deep in some of the biggest work Samsara has seen so far.
+
+We are still porting more software and desktop environments, XFCE included. XFCE is a messy one. It drags in a huge pile of dependencies, and each of them has its own surprises, so getting it running properly could easily take a few months on its own.
+
+Dynamic linking and Mesa are also in progress. Both touch the kernel, mlibc and the ports tree at the same time, which means they take a while before anything is ready to land.
+
+One side effect: you might see the repository go quiet, or activity slow down over the coming months. That is expected. It happens because Samsara is being worked on heavily and the big changes need time to come together. The project is alive and busy.
+
+---
+
+## FAQ
+
+**Is Samsara a Linux-based operating system?**
+No. Samsara is a fully independent kernel. It occasionally implements Linux extensions so that software expecting a Linux-like layer can run, but it shares no lineage with Linux.
+
+**What does "microkernel-inspired monolithic" mean?**
+Samsara has the isolation and IPC boundaries you would expect from a microkernel, but critical drivers still run in ring 0. Technically that keeps it monolithic.
+
+**What makes this project special?**
+Plenty of kernels aim for POSIX compliance, and Samsara is one of them. It also targets speed, reliability, and getting maximum performance out of minimal resources. Samsara puts the software first and the hardware second. At its heart it is a learning and research project that aims to deliver a modern OS experience.
+
+**Why does the NBD release ship so few ports? Why use it if it comes with less software?**
+Samsara was built with performance in mind, for servers and other places where you want to use every resource you have. In that sense it fills a role similar to FreeBSD and the BSDs in general. A lean base also means fewer moving parts to maintain, test and trust.
+
+**When did development begin?**
+The first closed-source version of Samsara started as a college project in 2023. Open-source development began on 2025/4/12.
+
+---
+
+## Contributing
+
+Thank you for considering a contribution. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). It applies to all spaces related to Samsara and its authors, and it is short enough that reading it first will save everyone from accidental violations.
+
+Samsara values good commenting and documentation above almost everything else. It began as a learning project and exists to teach, both its authors and newcomers. Expect thick comments throughout the codebase, and match that style and tone in your own code and patches.
+
+The full contribution policy is in [CONTRIBUTING](CONTRIBUTING.md).
+
+---
+
+## Maintainers
+
+Samsara was founded by three people who put real effort into getting it into good shape.
+
+- **Harsh Nikarsa**: Author and founder, current copyright holder
+- **Michael Flick**: Co-maintainer and co-founder, one of the deciding voices behind each feature, port and update
+- **David Dull**: Core contributor, who helped a great deal in the early versions
+
+<div align="center">
 
 [![Made by Human](https://madebyhuman.iamjarl.com/badges/made-black.svg)](https://madebyhuman.iamjarl.com)
+
 </div>
+
+---
 
 ## License
 
-GPL-3.0-or-later. Note that any 3rd party involved code still follows its respective open source license.
+GPL-3.0-or-later. Third-party code included in this tree remains under its own respective open-source license.
