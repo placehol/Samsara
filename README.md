@@ -53,18 +53,7 @@ More will follow as time allows. Samsara is worked on whenever Harsh has time fo
 
 ## Core software and the porting process
 
-The core software lives in-tree at `NBD/coresoftware/`:
-
-| Component | Role |
-| --- | --- |
-| mlibc | C library |
-| busybox | Core utilities |
-| bash | Shell |
-| fbterm | Framebuffer terminal |
-| netbsd-curses | Terminal UI library |
-| bsddialog | Dialog library for the installer |
-| fastfetch | System information |
-| lwip | Networking stack |
+The core software lives in-tree at `NBD/coresoftware/`. It's the minimal required amount of software for a base usable samsara distro.
 
 Each port pins one upstream commit, applies its build-time patches, and builds against the Samsara ABI. Pinning keeps builds reproducible and makes it clear exactly what we are shipping.
 
